@@ -60,6 +60,13 @@ function renderSnapshot(snapshot) {
     time.dateTime = value;
     time.textContent = observationTime.format(Date.parse(value));
   }
+  document.querySelector('#progress-known-repeaters').textContent = snapshot.metrics.known;
+  document.querySelector('#progress-recent-repeaters').textContent = snapshot.metrics.recentlySeen ?? '—';
+  document.querySelector('#progress-recent-label').textContent = `Observed in the ${snapshot.activeHours} hours before the snapshot`;
+  const progressDate = document.querySelector('#progress-snapshot-date');
+  progressDate.dateTime = snapshot.fetchedAt;
+  progressDate.textContent = observationTime.format(date);
+  document.querySelectorAll('#community-progress [data-progress-snapshot]').forEach(item => { item.hidden = false; });
   return true;
 }
 
@@ -75,14 +82,14 @@ if (globalThis.L) {
       return;
     }
     loading.remove();
-    const { map, reset } = createMap(node, config, data);
+    const { map, zoomToLancaster } = createMap(node, config, data);
     const controls = document.querySelector('.map-controls');
     const zoomIn = controls.querySelector('[data-map="in"]');
     const zoomOut = controls.querySelector('[data-map="out"]');
     controls.hidden = false;
     zoomIn.addEventListener('click', () => map.zoomIn());
     zoomOut.addEventListener('click', () => map.zoomOut());
-    controls.querySelector('[data-map="reset"]').addEventListener('click', reset);
+    controls.querySelector('[data-map="lancaster"]').addEventListener('click', zoomToLancaster);
     const updateZoom = () => {
       zoomIn.disabled = map.getZoom() >= map.getMaxZoom();
       zoomOut.disabled = map.getZoom() <= map.getMinZoom();

@@ -30,7 +30,7 @@ The refresh command needs internet access. The site uses the included snapshot u
 | `layouts/` | Hugo landing page and shared icon markup |
 | `assets/css/site.css` | Tailwind CSS 4 entry point, theme tokens, and component styles |
 | `static/js/` | Vanilla JavaScript for navigation, themes, Leaflet, and the demo form |
-| `static/maps/service-area.geojson` | The map and repeater count use a 15-mile radius around Lancaster, represented as a GeoJSON polygon in longitude, latitude order. |
+| `static/maps/service-area.geojson` | The map outline and repeater count use a 15-mile radius around Lancaster, represented as a GeoJSON polygon in longitude, latitude order. |
 | `scripts/corescope.mjs` | CoreScope adapter, geographic filtering, and privacy-preserving aggregation |
 | `scripts/refresh-network.mjs` | On-demand refresh and atomic replacement of the public snapshot |
 | `static/network/snapshot.json` | Versioned site data that the browser reads without a CoreScope connection |
@@ -53,6 +53,8 @@ The following responses were checked against `map.okimesh.org` on December 23, 2
 The refresh checks every page for completeness before publishing any change. Network timeouts, changing totals, and unrecognized response shapes preserve the previous snapshot. The UI flags snapshots older than the configured freshness window and shows unavailable metrics if there is no usable snapshot. If the upstream API moves or changes shape, update `network.apiBase` and the adapter. The browser schema is independent of the upstream response. After editing the boundary, run a refresh so the snapshot reflects it.
 
 Map markers represent coarse grid cells at least 0.05° across. Reviewed public repeater aliases appear beside their group where space allows. Select any marker to see all its listed names, recent activity, and the latest observation in that area. To add a label, enter the CoreScope public key and a public display name without personal details under `network.publicRepeaterNames` in `data/site.yaml`, then refresh the snapshot. The snapshot excludes raw coordinates, node identifiers, and unreviewed upstream names. A boundary-adjacent cell with no eligible anchor can contribute to the count without a marker. Measured signal coverage is available on MeshMapper.
+
+The map opens with Lithopolis, Lancaster, and Logan in view and has a separate 3 mi scale view centered on Lancaster. The community section and the map show progress from the same saved CoreScope snapshot.
 
 MeshMapper remains the source for measured coverage. The coverage link opens OKI Mesh’s map centered on Lancaster. Automated access to the map returned HTTP 403 with a reference to its documented key-based APIs. The `coverage.measuredGeoJSON` setting can point to an authorized same-origin measurement layer in the future. Further integration would need a permitted data source and a verified measurement schema. See the [OKI Mesh coverage map centered on Lancaster](https://okimesh.meshmapper.net/?preset=all&m=std&l=rep.rcov.nz&cm=std&lat=39.72829&lon=-82.58659&zoom=11.49), the [OKI Mesh MeshMapper guide](https://docs.okimesh.org/books/oki-mesh-alliance/page/using-meshmappernet), and [MeshMapper API access](https://wiki.meshmapper.net/api-keys/).
 

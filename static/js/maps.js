@@ -66,11 +66,15 @@ export function createMap(element, config, data, { picker = false } = {}) {
   const focusBounds = boundary?.getBounds().isValid() ? boundary.getBounds() : fullBounds;
   const areaCenter = data.boundary?.properties?.center;
   const center = Array.isArray(areaCenter) ? L.GeoJSON.coordsToLatLng(areaCenter) : focusBounds.getCenter();
+  const overview = L.latLngBounds(config.towns.filter(town => town.major).map(town => [town.lat, town.lon]));
+  const zoomToLancaster = () => map.setView(center, config.lancasterZoom, { animate: false });
   function reset() {
     map.setMinZoom(8);
     map.setMinZoom(map.getBoundsZoom(fullBounds, true));
     if (picker) map.fitBounds(focusBounds, { padding: [20, 28], animate: false });
-    else map.setView(center, config.defaultZoom, { animate: false });
+    else map.fitBounds(overview.isValid() ? overview.pad(.14) : focusBounds, {
+      paddingTopLeft: [22, 24], paddingBottomRight: [52, 36], maxZoom: config.lancasterZoom, animate: false,
+    });
   }
   reset();
   const towns = L.layerGroup();
@@ -90,7 +94,7 @@ export function createMap(element, config, data, { picker = false } = {}) {
   map.on('zoomend resize', townDensity);
   townDensity();
   if (!picker) L.control.scale({ metric: false, position: 'topleft' }).addTo(map);
-  return { map, reset };
+  return { map, reset, zoomToLancaster };
 }
 
 export function addMeasuredLayer(map, data) {

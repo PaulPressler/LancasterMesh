@@ -12,6 +12,9 @@ links:
   measured: 'https://okimesh.meshmapper.net/?preset=all&m=std&l=rep.rcov.nz&cm=std&lat=39.72829&lon=-82.58659&zoom=11.49'
   mapping: https://okimesh.org/map-the-mesh/
   builds: https://docs.okimesh.org/books/hardware/page/solar-node-builds
+  seeed: https://www.seeedstudio.com/SenseCAP-Solar-Node-P1-Pro-for-Meshcore-p-6741.html
+  peakmesh: https://www.etsy.com/listing/1776412240/peakmesh-ultimate-solar-meshtastic-radio
+  part15: https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-A/section-15.1
 navigation:
   - { label: Our mission, id: community }
   - { label: Get involved, id: get-involved }
@@ -20,7 +23,7 @@ hero:
   eyebrow: A local volunteer initiative
   headline: A stronger signal.
   emphasis: A closer community.
-  description: We’re local volunteers building an independent wireless communication network across Lancaster, Fairfield County and surrounding communities. With your help, we can reach more places and give neighbors another way to stay in touch.
+  description: We're local volunteers building a community-owned radio network that allows neighbors to exchange text messages without relying on cellular service or the internet. Together, we're expanding coverage across Lancaster, Fairfield County and surrounding communities.
   image:
     src: images/sunset-overlook.webp
     alt: A town and wooded hills seen from a rocky overlook at sunset
@@ -28,8 +31,10 @@ hero:
     height: 1350
 community:
   heading: Built by neighbors, for neighbors.
-  introduction: We’re local residents, radio and technology enthusiasts, and volunteers. We put our own time, skills and resources into building a network our neighbors can use.
-  work: We build repeaters that relay messages over longer distances, design enclosures and mounts, and test where radios can reach. We’re looking for rooftops, barns and hilltops where another repeater could fill a gap.
+  readyToInstall: "3+"
+  introduction: Lancaster Mesh is built by local residents who put their own time, skills and resources into a network their neighbors can use.
+  work: We build and deploy repeaters, design enclosures and mounts, and test coverage to see where more neighbors could be reached. Those tests help us identify rooftops, barns and hilltops where a new installation could fill a gap.
+  participation: People with any level of radio or electronics experience can help by hosting, testing coverage or bringing more neighbors into the project.
   image:
     src: images/mesh-node-workbench.webp
     alt: Two open mesh nodes with antennas and battery cells on a workbench
@@ -38,14 +43,21 @@ community:
     caption: Mesh nodes on the workbench
     icon: wrench
 benefits:
-  heading: Why it matters here.
-  introduction: A short message can help you check in with a neighbor or coordinate with a group. Building the network together gives us another way to do that right here.
+  heading: How neighbors can use it.
+  introduction: A small MeshCore radio paired with your phone gives you another way to send a short message when others are within radio range.
+  image:
+    src: images/rooftop-repeater.webp
+    alt: A small solar panel and repeater antenna mounted next to a rooftop chimney
+    width: 973
+    height: 1235
+    caption: Rooftop repeater installation
+    icon: tower
   reasons:
-    - { icon: message, title: Stay in touch with neighbors, text: Use the network for quick check-ins and to coordinate with others nearby. }
-    - { icon: tower, title: Have another option during outages, text: Radios within range can exchange short messages when nearby cell or internet service is unavailable. }
-    - { icon: users, title: Work together locally, text: 'Residents and organizations can share what they know, help test coverage or offer a place for a repeater.' }
-    - { icon: radio, title: Get started with affordable equipment, text: A small radio paired with your phone puts wireless messaging within reach. }
-    - { icon: heart, title: Build locally owned infrastructure, text: Volunteers can build and maintain equipment here in the community without relying on cell carriers or internet providers to run the network. }
+    - { icon: message, title: Around the neighborhood, text: Check in with a neighbor or let the group know when you’re bringing supplies to a community event. }
+    - { icon: radio, title: On the farm, text: Send an update from a field or barn when someone elsewhere on the property is within reach. }
+    - { icon: users, title: At work, text: Coordinate a pickup or handoff between coworkers across a site with patchy cell service. }
+    - { icon: map, title: Outdoors, text: Share a meeting point with friends on a hike or at a campground. }
+    - { icon: tower, title: During an outage, text: Check in with other radio users when nearby cellular or internet service is down. }
 involvement:
   heading: Help grow our network.
   introduction: Residents, businesses, landowners and community groups can all help extend coverage and bring more neighbors onto the network.
@@ -71,26 +83,31 @@ involvement:
     - { title: Build or test hardware, text: Help build enclosures and mounts or test equipment before it goes into service., link: builds, label: OKI Mesh solar build guides }
 hosting:
   heading: Your property could help connect our community.
-  description: A rooftop, barn, hilltop or other elevated spot with a clear view could help messages reach across a valley or fill a gap in coverage. Share a potential location and we can discuss whether it’s a good fit.
-  images:
-    - src: images/rooftop-repeater.webp
-      alt: A small solar panel and repeater antenna mounted next to a rooftop chimney
-      width: 973
-      height: 1235
-      caption: Rooftop repeater installation
-      icon: tower
-      class: host-photo
-    - src: images/solar-panel-mount.webp
-      alt: A hand holding a solar panel, external antenna, and metal mounting bracket
-      width: 900
-      height: 1200
-      caption: Solar panel and antenna mount
-      icon: sun
-      class: mount-photo
+  description: Across Lancaster and the surrounding communities, rooftops, barns, silos and hilltops could help expand the network. From an elevated spot with a clear view, messages can travel farther, reach across valleys and fill gaps in local coverage.
+  image:
+    src: images/solar-panel-mount.webp
+    alt: A hand holding a solar panel, external antenna, and metal mounting bracket
+    width: 900
+    height: 1200
+    caption: Solar panel and antenna mount
+    icon: sun
   features:
     - Elevation and a clear view in one or more directions
     - Reliable sunlight and a secure mounting point
     - A location near a gap in measured coverage
+  steps:
+    - { title: Share a potential location, text: Tell us about your property or building and where a small repeater might fit. }
+    - { title: We’ll evaluate the opportunity, text: Local volunteers assess whether the location could improve coverage and talk through mounting and access with you. }
+    - { title: Help connect your community, text: 'If the site is suitable and you choose to host, volunteers will coordinate the installation with you.' }
+  footprint:
+    heading: Small footprint. No intrusion.
+    description: The proposed equipment consists of a compact radio and antenna. We’ll review the mounting plan and any site-specific needs with you before installation.
+    features:
+      - Operates without internet or cellular service.
+      - Runs independently of your Wi-Fi and personal devices.
+      - Uses its own solar panel and battery at suitable sites.
+      - Receives and relays MeshCore radio messages.
+      - Has no cameras, microphones or surveillance equipment.
   questions:
     - question: How large is the equipment?
       answer: The photos show the scale of the hardware. A setup can use a compact weatherproof enclosure, an antenna and a small solar panel. The exact size and mount depend on the site.
@@ -111,7 +128,7 @@ coverage:
   terrainBounds: [[39.23, -83.94], [40.17, -81.31]]
   snapshot: network/snapshot.json
   measuredGeoJSON: ""
-  defaultZoom: 10.6
+  lancasterZoom: 10.6
   activeHours: 24
   freshnessHours: 24
   towns:
