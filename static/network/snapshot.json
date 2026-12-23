@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "fetchedAt": "2026-12-23T18:05:46.766Z",
+  "activeHours": 24,
+  "gridDegrees": 0.05,
+  "metrics": {
+    "known": 10,
+    "recentlySeen": 10,
+    "latestSeen": "2026-12-23T18:02:36.000Z"
+  },
+  "cells": [
+    {
+      "center": [
+        -82.675,
+        39.825
+      ],
+      "known": 1,
+      "recentlySeen": 1
+    },
+    {
+      "center": [
+        -82.575,
+        39.775
+      ],
+      "known": 1,
+      "recentlySeen": 1
+    },
+    {
+      "center": [
+        -82.625,
+        39.775
+      ],
+      "known": 2,
+      "recentlySeen": 2
+    },
+    {
+      "center": [
+        -82.725,
+        39.775
+      ],
+      "known": 1,
+      "recentlySeen": 1
+    },
+    {
+      "center": [
+        -82.525,
+        39.725
+      ],
+      "known": 1,
+      "recentlySeen": 1
+    },
+    {
+      "center": [
+        -82.575,
+        39.725
+      ],
+      "known": 2,
+      "recentlySeen": 2
+    },
+    {
+      "center": [
+        -82.625,
+        39.825
+      ],
+      "known": 1,
+      "recentlySeen": 1
+    },
+    {
+      "center": [
+        -82.575,
+        39.825
+      ],
+      "known": 1,
+      "recentlySeen": 1
+    }
+  ],
+  "signature": "c3e100e64f6c42aff6b1243b1959f6a4e1ac61d7aa6fc342e9602050c8e826a1"
+}

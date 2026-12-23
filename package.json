@@ -1,0 +1,24 @@
+{
+  "name": "lancaster-mesh",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/site.mjs dev",
+    "build": "node scripts/site.mjs build",
+    "refresh:data": "node scripts/refresh-network.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "hugo-extended": "0.172.2",
+    "tailwindcss": "^4.3.5",
+    "yaml": "^2.8.2"
+  }
+}

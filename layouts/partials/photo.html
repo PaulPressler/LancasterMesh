@@ -1,0 +1,6 @@
+<figure class="photo-frame{{ with .class }} {{ . }}{{ end }}">
+  {{ with .image }}
+    <img src="{{ .src | relURL }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}" loading="lazy">
+    <figcaption>{{ partial "icon.html" (dict "name" .icon) }} {{ .caption }}</figcaption>
+  {{ end }}
+</figure>

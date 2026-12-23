@@ -1,0 +1,120 @@
+brand:
+  name: Lancaster Mesh
+  region: Lancaster, Ohio
+  area: Lithopolis to Logan
+  description: A volunteer-built MeshCore radio messaging network for Lancaster, Ohio, and neighboring communities.
+links:
+  oki: https://okimesh.org/
+  discord: https://discord.okimesh.org/
+  docs: https://docs.okimesh.org/
+  start: https://okimesh.org/getting-started/
+  live: https://map.okimesh.org/
+  measured: 'https://okimesh.meshmapper.net/?preset=all&m=std&l=rep.rcov.nz&cm=std&lat=39.72829&lon=-82.58659&zoom=11.49'
+  mapping: https://okimesh.org/map-the-mesh/
+  builds: https://docs.okimesh.org/books/hardware/page/solar-node-builds
+navigation:
+  - { label: Coverage, id: coverage }
+  - { label: How it works, id: how-it-works }
+  - { label: Get involved, id: get-involved }
+hero:
+  eyebrow: A community radio network
+  headline: A stronger signal.
+  emphasis: A closer community.
+  description: Lancaster Mesh is a volunteer-powered radio messaging network for Lancaster, Ohio, and nearby towns. Send short messages even when cell service and the internet are out of reach.
+  image:
+    src: images/sunset-overlook.webp
+    alt: A town and wooded hills seen from a rocky overlook at sunset
+    width: 1800
+    height: 1350
+coverage:
+  heading: Explore the Lancaster Mesh network.
+  description: From Lithopolis through Lancaster to Logan, volunteers are building a network across the places we live, work, and travel.
+  boundary: maps/service-area.geojson
+  basemap: maps/local-basemap.geojson.gz
+  terrain: maps/local-terrain.jpg
+  terrainBounds: [[39.23, -83.94], [40.17, -81.31]]
+  snapshot: network/snapshot.json
+  measuredGeoJSON: ""
+  activeHours: 24
+  freshnessHours: 24
+  towns:
+    - { name: Lithopolis, lat: 39.8028, lon: -82.8066, major: true }
+    - { name: Canal Winchester, lat: 39.8428, lon: -82.8046, detailOnly: true }
+    - { name: Pickerington, lat: 39.8842, lon: -82.7535 }
+    - { name: Baltimore, lat: 39.8453, lon: -82.6007, detailOnly: true }
+    - { name: Pleasantville, lat: 39.8106, lon: -82.5229 }
+    - { name: Millersport, lat: 39.9001, lon: -82.5346 }
+    - { name: Bremen, lat: 39.7017, lon: -82.4263 }
+    - { name: Lancaster, lat: 39.7137, lon: -82.5993, major: true, labelBelow: true }
+    - { name: Amanda, lat: 39.6495, lon: -82.7443 }
+    - { name: Sugar Grove, lat: 39.6262, lon: -82.5485 }
+    - { name: Rushville, lat: 39.7659, lon: -82.4271 }
+    - { name: Logan, lat: 39.5401, lon: -82.4071, major: true }
+network:
+  apiBase: https://map.okimesh.org/api/
+  apiVersion: corescope-v1
+  pageSize: 500
+  maxPages: 20
+  timeoutMs: 12000
+  cacheMinutes: 15
+  gridDegrees: 0.05
+explainer:
+  heading: How does MeshCore work?
+  description: MeshCore is software that lets small, low-power radios pass short text messages over the air. An affordable pocket radio paired with your phone is enough to get started.
+  image:
+    src: images/mesh-node-enclosure.webp
+    alt: A radio circuit board and its cables inside an open weatherproof enclosure with an antenna
+    width: 900
+    height: 935
+    caption: Inside a mesh node
+    icon: radio
+  steps:
+    - { icon: send, title: Send a message, text: Type a short text on your phone. Your paired radio sends it out over the air. }
+    - { icon: tower, title: Repeaters pass it along, text: Volunteers place repeaters where they can hear farther and relay messages beyond a single radio’s reach. }
+    - { icon: message, title: Another radio receives it, text: Someone in range of your radio or a chain of repeaters can receive the text without a cell tower or Wi-Fi. }
+hosting:
+  heading: Good sites make a stronger network.
+  description: A barn, rooftop, or hilltop with a clear view could help connect radios across a valley or around a coverage gap. A small solar-powered repeater can work at suitable sites without a wired power or internet connection.
+  image:
+    src: images/rooftop-repeater.webp
+    alt: A small solar panel and repeater antenna mounted next to a rooftop chimney
+    width: 973
+    height: 1235
+    caption: Rooftop repeater installation
+    icon: sun
+  features:
+    - Elevation and a clear view in one or more directions
+    - Reliable sunlight and a secure mounting point
+    - A location near a gap in measured coverage
+involvement:
+  - { icon: radio, title: Set up a radio, text: Choose an affordable radio and follow OKI Mesh’s setup guide to get on the air., link: start, action: OKI Mesh radio setup guide }
+  - { icon: users, title: Join the conversation, text: Meet local and regional volunteers in the OKI Mesh Discord., link: discord, action: Join OKI Mesh Discord }
+  - { icon: tower, title: Host a repeater, text: Share a potential location. Volunteers can help assess the site and coordinate next steps., anchor: contact, action: Explore hosting, interest: Host a repeater }
+  - { icon: heart, title: Donate or support, text: Ask the community about equipment needs or ways to help cover local build costs., link: discord, action: Ask in OKI Mesh Discord }
+  - { icon: wrench, title: Build and test hardware, text: 'Help with enclosures, mounts, bench tests, and field testing.', link: builds, action: OKI Mesh solar build guides }
+  - { icon: map, title: Map coverage, text: Collect radio test results on walks or drives and help identify where coverage could improve., link: mapping, action: OKI Mesh coverage mapping guide }
+hardwarePhotos:
+  - src: images/solar-panel-mount.webp
+    alt: A hand holding a solar panel, external antenna, and metal mounting bracket
+    width: 900
+    height: 1200
+    caption: Solar panel and antenna mount
+    icon: sun
+  - src: images/mesh-node-workbench.webp
+    alt: Two open mesh nodes with antennas and battery cells on a workbench
+    width: 1000
+    height: 1091
+    caption: Mesh nodes on the workbench
+    icon: wrench
+contact:
+  interests: [Host a repeater, Set up my first radio, Donate or support, Build or test hardware, Map coverage, Other]
+  properties: [Home or residential building, Farm or barn, Business or commercial site, Community building, Elevated land, Other]
+regional:
+  heading: Connect with OKI Mesh.
+  description: Lancaster Mesh is a local volunteer initiative that builds on the tools and knowledge shared by OKI Mesh across Ohio, Kentucky, and Indiana. Use these resources for setup help, regional coverage, and conversation.
+  resources:
+    - { link: oki, label: OKI Mesh website }
+    - { link: docs, label: OKI Mesh documentation }
+    - { link: discord, label: OKI Mesh Discord }
+    - { link: measured, label: OKI Mesh coverage on MeshMapper }
+    - { link: live, label: OKI Mesh live network map }

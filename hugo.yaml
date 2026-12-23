@@ -1,0 +1,8 @@
+baseURL: http://localhost:1313/
+locale: en-US
+title: Lancaster Mesh
+disableKinds: [taxonomy, term, RSS, sitemap]
+module:
+  mounts:
+    - { source: static, target: static }
+    - { source: .cache/site, target: static/build }
