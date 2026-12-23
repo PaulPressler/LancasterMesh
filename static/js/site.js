@@ -1,4 +1,4 @@
-import { addMeasuredLayer, addRepeaterGroups, createMap, readJSON } from './maps.js';
+import { addMeasuredLayer, addRepeaterGroups, createMap, observationTime, readJSON } from './maps.js';
 
 const config = JSON.parse(document.querySelector('#map-config').textContent);
 const themeToggle = document.querySelector('[data-theme-toggle]');
@@ -54,13 +54,11 @@ function renderSnapshot(snapshot) {
   document.querySelector('#known-repeaters').textContent = snapshot.metrics.known;
   document.querySelector('#recent-repeaters').textContent = snapshot.metrics.recentlySeen ?? '—';
   document.querySelector('#recent-definition').textContent = `Seen in the ${snapshot.activeHours} hours before the snapshot`;
-  const formatter = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric',
-    hour: 'numeric', minute: '2-digit', timeZoneName: 'short', timeZone: 'America/New_York' });
   for (const [id, value] of [['#snapshot-date', snapshot.fetchedAt], ['#latest-observation', snapshot.metrics.latestSeen]]) {
     if (!Number.isFinite(Date.parse(value))) continue;
     const time = document.querySelector(id);
     time.dateTime = value;
-    time.textContent = formatter.format(Date.parse(value));
+    time.textContent = observationTime.format(Date.parse(value));
   }
   return true;
 }
@@ -95,7 +93,7 @@ if (globalThis.L) {
       if (!measured) return;
       addMeasuredLayer(map, measured);
       document.querySelector('#measured-legend').hidden = false;
-      document.querySelector('#coverage-note').textContent = 'The dashed boundary shows where volunteers focus their work. The measured layer shows configured on-the-air tests.';
+      document.querySelector('#coverage-note').textContent = 'The circle shows distance from Lancaster. The measured layer shows on-the-air tests.';
     });
     snapshotLoad.then(snapshot => { if (snapshot) addRepeaterGroups(map, snapshot); });
   });

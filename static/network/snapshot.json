@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-23T18:05:46.766Z",
+  "fetchedAt": "2026-12-23T22:00:29.459Z",
   "activeHours": 24,
   "gridDegrees": 0.05,
   "metrics": {
     "known": 10,
     "recentlySeen": 10,
-    "latestSeen": "2026-12-23T18:02:36.000Z"
+    "latestSeen": "2026-12-23T21:59:43.000Z"
   },
   "cells": [
     {
@@ -15,7 +15,11 @@
         39.825
       ],
       "known": 1,
-      "recentlySeen": 1
+      "recentlySeen": 1,
+      "latestSeen": "2026-12-23T21:46:59.000Z",
+      "names": [
+        "Basil Western"
+      ]
     },
     {
       "center": [
@@ -23,7 +27,11 @@
         39.775
       ],
       "known": 1,
-      "recentlySeen": 1
+      "recentlySeen": 1,
+      "latestSeen": "2026-12-23T21:44:11.000Z",
+      "names": [
+        "Cat Tower 🐈"
+      ]
     },
     {
       "center": [
@@ -31,7 +39,12 @@
         39.775
       ],
       "known": 2,
-      "recentlySeen": 2
+      "recentlySeen": 2,
+      "latestSeen": "2026-12-23T21:59:43.000Z",
+      "names": [
+        "DEAD POSSUM",
+        "ShimpsHill Rptr Lancast"
+      ]
     },
     {
       "center": [
@@ -39,7 +52,11 @@
         39.775
       ],
       "known": 1,
-      "recentlySeen": 1
+      "recentlySeen": 1,
+      "latestSeen": "2026-12-23T08:00:14.000Z",
+      "names": [
+        "LITHOPOLIS 1"
+      ]
     },
     {
       "center": [
@@ -47,7 +64,11 @@
         39.725
       ],
       "known": 1,
-      "recentlySeen": 1
+      "recentlySeen": 1,
+      "latestSeen": "2026-12-23T04:31:00.000Z",
+      "names": [
+        "OH.FAI.Lancaster"
+      ]
     },
     {
       "center": [
@@ -55,7 +76,12 @@
         39.725
       ],
       "known": 2,
-      "recentlySeen": 2
+      "recentlySeen": 2,
+      "latestSeen": "2026-12-23T21:57:50.000Z",
+      "names": [
+        "Orchard Hill",
+        "Stringtown Ridge"
+      ]
     },
     {
       "center": [
@@ -63,7 +89,11 @@
         39.825
       ],
       "known": 1,
-      "recentlySeen": 1
+      "recentlySeen": 1,
+      "latestSeen": "2026-12-22T22:19:39.000Z",
+      "names": [
+        "Pleasantville/SR158"
+      ]
     },
     {
       "center": [
@@ -71,8 +101,12 @@
         39.825
       ],
       "known": 1,
-      "recentlySeen": 1
+      "recentlySeen": 1,
+      "latestSeen": "2026-12-23T21:46:59.000Z",
+      "names": [
+        "Weidner’s Corner"
+      ]
     }
   ],
-  "signature": "c3e100e64f6c42aff6b1243b1959f6a4e1ac61d7aa6fc342e9602050c8e826a1"
+  "signature": "29ac0f56f193889caa255d8043e6e3d63f165def6e95f1af3de6131c8a810311"
 }

@@ -9,7 +9,7 @@ const { network, coverage } = parse(await readFile(resolve(root, 'data/site.yaml
 const output = resolve(root, 'static', coverage.snapshot);
 const boundary = JSON.parse(await readFile(resolve(root, 'static', coverage.boundary), 'utf8'));
 const signature = createHash('sha256').update(JSON.stringify([network.apiBase, network.apiVersion,
-  network.gridDegrees, coverage.activeHours, boundary])).digest('hex');
+  network.gridDegrees, network.publicRepeaterNames, coverage.activeHours, boundary])).digest('hex');
 
 async function refresh() {
   const cached = await readFile(output, 'utf8').then(JSON.parse).catch(() => null);

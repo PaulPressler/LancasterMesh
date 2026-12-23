@@ -18,14 +18,16 @@ test('geographic filtering handles edges, holes, and separate polygons', () => {
 test('the public snapshot contains coarse cell counts and observation times', () => {
   const nodes = [
     { id: 'a', position: [-82.61123, 39.71123], seenAt: Date.parse('2026-12-23T13:00:00Z') },
-    { id: 'b', position: [-82.61200, 39.71100], seenAt: Date.parse('2026-12-22T15:58:00Z') },
+    { id: 'b', name: 'Unreviewed source name', position: [-82.61200, 39.71100], seenAt: Date.parse('2026-12-22T15:58:00Z') },
     { id: 'outside', position: [-81, 39.6], seenAt: now.getTime() },
     { id: 'without-location', position: null, seenAt: now.getTime() },
   ];
-  const options = { gridDegrees: .05, activeHours: 24 };
+  const options = { gridDegrees: .05, activeHours: 24, publicRepeaterNames: { a: 'Public repeater label' } };
   const result = summarizeRepeaters(nodes, boundary, options, now);
   assert.deepEqual(result.metrics, { known: 2, recentlySeen: 1, latestSeen: '2026-12-23T13:00:00.000Z' });
-  assert.deepEqual(result.cells, [{ center: [-82.625, 39.725], known: 2, recentlySeen: 1 }]);
+  assert.deepEqual(result.cells, [{ center: [-82.625, 39.725], known: 2, recentlySeen: 1,
+    latestSeen: '2026-12-23T13:00:00.000Z', names: ['Public repeater label'] }]);
+  assert.deepEqual(summarizeRepeaters(nodes, boundary, { gridDegrees: .05, activeHours: 24 }, now).cells[0].names, []);
   assert.equal(summarizeRepeaters([{ ...nodes[0], seenAt: NaN }], boundary, options, now).metrics.recentlySeen, null);
   assert.throws(() => summarizeRepeaters(nodes, boundary, { ...options, gridDegrees: .01 }, now), /privacy grid/);
 });

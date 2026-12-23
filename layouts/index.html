@@ -9,7 +9,7 @@
   <meta property="og:title" content="{{ $site.brand.name }}">
   <meta property="og:description" content="{{ $site.brand.description }}">
   <meta property="og:image" content="{{ $site.hero.image.src | absURL }}">
-  <title>{{ $site.brand.name }} | Community radio in {{ $site.brand.region }}</title>
+  <title>{{ $site.brand.name }} | A volunteer-built network in {{ $site.brand.region }}</title>
   <link rel="icon" href="{{ `favicon.svg` | relURL }}" type="image/svg+xml">
   <link rel="preload" href="{{ `build/vendor/ibm-plex-sans-latin-600-normal.woff2` | relURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ `build/vendor/leaflet.css` | relURL }}">
@@ -48,14 +48,103 @@
         <h1 id="hero-title">{{ $site.hero.headline }}<br><span>{{ $site.hero.emphasis }}</span></h1>
         <p class="hero-description">{{ $site.hero.description }}</p>
         <div class="hero-actions flex flex-wrap items-center">
-          <a href="#coverage" class="button primary">{{ partial "icon.html" (dict "name" "map") }} Explore local coverage</a>
-          <a href="#get-involved" class="button secondary">Get involved {{ partial "icon.html" (dict "name" "arrow") }}</a>
-          <a href="#host" class="hero-host text-link">Host a repeater {{ partial "icon.html" (dict "name" "external") }}</a>
+          <a href="#get-involved" class="button primary">Help Grow Our Network {{ partial "icon.html" (dict "name" "arrow") }}</a>
+          <a href="#coverage" class="button secondary">{{ partial "icon.html" (dict "name" "map") }} Explore local coverage</a>
         </div>
       </div>
       <div class="wrap hero-foot" aria-label="Local network area">
         <span>{{ partial "icon.html" (dict "name" "pin") }} {{ $site.brand.region }}</span>
         <span>{{ $site.brand.area }}</span>
+      </div>
+    </section>
+
+    <section class="section community-section" id="community" aria-labelledby="community-title">
+      <div class="wrap community-layout">
+        <div>
+          <h2 id="community-title">{{ $site.community.heading }}</h2>
+          <p class="section-lede">{{ $site.community.introduction }}</p>
+          <p class="section-lede">{{ $site.community.work }}</p>
+        </div>
+        {{ partial "photo.html" (dict "image" $site.community.image "class" "community-photo") }}
+      </div>
+    </section>
+
+    <section class="section benefits-section" id="why-it-matters" aria-labelledby="benefits-title">
+      <div class="wrap benefits-layout">
+        <div>
+          <h2 id="benefits-title">{{ $site.benefits.heading }}</h2>
+          <p class="section-lede">{{ $site.benefits.introduction }}</p>
+          <div class="use-cases">{{ partial "icon.html" (dict "name" "message") }}<div>{{ .Content }}</div></div>
+        </div>
+        <ul class="benefits-list">
+          {{ range $site.benefits.reasons }}
+            <li>
+              <span class="step-icon">{{ partial "icon.html" (dict "name" .icon) }}</span>
+              <div><h3>{{ .title }}</h3><p>{{ .text }}</p></div>
+            </li>
+          {{ end }}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section involvement-section" id="get-involved" aria-labelledby="involvement-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="involvement-title">{{ $site.involvement.heading }}</h2>
+          <p class="section-lede">{{ $site.involvement.introduction }}</p>
+        </div>
+        <div class="involvement-grid">
+          {{ range $site.involvement.opportunities }}
+            <article class="involvement-card">
+              <span class="step-icon">{{ partial "icon.html" (dict "name" .icon) }}</span>
+              <h3>{{ .title }}</h3><p>{{ .text }}</p>
+              <div class="involvement-actions">
+                {{ range .actions }}
+                  {{ if .link }}
+                    <a class="text-link" href="{{ index $site.links .link }}">{{ .label }} {{ partial "icon.html" (dict "name" "external") }}</a>
+                  {{ else }}
+                    <a class="text-link" href="#{{ .anchor }}" {{ with .interest }}data-interest="{{ . }}"{{ end }}>{{ .label }} {{ partial "icon.html" (dict "name" "arrow") }}</a>
+                  {{ end }}
+                {{ end }}
+              </div>
+            </article>
+          {{ end }}
+        </div>
+        <details class="disclosure involvement-projects">
+          <summary>Coverage mapping and hardware projects</summary>
+          <div class="project-options">
+            {{ range $site.involvement.projects }}
+              <div><h3>{{ .title }}</h3><p>{{ .text }}</p><a class="text-link" href="{{ index $site.links .link }}">{{ .label }} {{ partial "icon.html" (dict "name" "external") }}</a></div>
+            {{ end }}
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section host-section" id="host" aria-labelledby="host-title">
+      <div class="wrap">
+        <div class="host-layout">
+          <div class="host-content">
+            <p class="eyebrow">Host a repeater</p><h2 id="host-title">{{ $site.hosting.heading }}</h2>
+            <p class="section-lede">{{ $site.hosting.description }}</p>
+            <h3 class="host-list-title">What makes a promising site?</h3>
+            <ul class="host-list">
+              {{ range $site.hosting.features }}<li>{{ partial "icon.html" (dict "name" "check") }}{{ . }}</li>{{ end }}
+            </ul>
+            <a class="button primary" href="#contact" data-interest="Host a repeater">Propose a location {{ partial "icon.html" (dict "name" "arrow") }}</a>
+          </div>
+          <div class="host-photos">
+            {{ range $site.hosting.images }}{{ partial "photo.html" (dict "image" . "class" .class) }}{{ end }}
+          </div>
+        </div>
+        <div class="hosting-questions">
+          <h3>Questions about hosting</h3>
+          <div>
+            {{ range $site.hosting.questions }}
+              <details class="disclosure"><summary>{{ .question }}</summary><p>{{ .answer }}</p></details>
+            {{ end }}
+          </div>
+        </div>
       </div>
     </section>
 
@@ -78,8 +167,8 @@
               </div>
             </div>
             <ul class="map-legend" aria-label="Map legend">
-              <li><span class="legend-area"></span> Service area</li>
-              <li><span class="legend-node"></span> Approximate repeater location</li>
+              <li><span class="legend-area"></span> 15-mile radius around Lancaster</li>
+              <li><span class="legend-node"></span> Repeater groups · select for details</li>
               <li id="measured-legend" hidden><span class="legend-measured"></span> Measured coverage</li>
             </ul>
           </div>
@@ -97,7 +186,7 @@
             <a class="text-link" href="{{ $site.links.live }}">OKI Mesh live network map {{ partial "icon.html" (dict "name" "external") }}</a>
           </aside>
         </div>
-        <p class="map-caption" id="coverage-note">The boundary shows where volunteers focus their work. OKI Mesh’s MeshMapper view shows where volunteers have tested coverage.</p>
+        <p class="map-caption" id="coverage-note">The circle shows distance from Lancaster. OKI Mesh’s MeshMapper view shows where volunteers have tested coverage.</p>
       </div>
     </section>
 
@@ -115,51 +204,16 @@
           </ol>
           {{ partial "photo.html" (dict "image" $site.explainer.image "class" "explainer-photo") }}
         </div>
-        <div class="use-cases">{{ partial "icon.html" (dict "name" "message") }}<div>{{ .Content }}</div></div>
-      </div>
-    </section>
-
-    <section class="section host-section" id="host" aria-labelledby="host-title">
-      <div class="wrap host-layout">
-        {{ partial "photo.html" (dict "image" $site.hosting.image "class" "host-photo") }}
-        <div class="host-content">
-          <p class="eyebrow">Host a repeater</p><h2 id="host-title">{{ $site.hosting.heading }}</h2><p class="section-lede">{{ $site.hosting.description }}</p>
-          <h3 class="host-list-title">What makes a promising site?</h3>
-          <ul class="host-list">
-            {{ range $site.hosting.features }}<li>{{ partial "icon.html" (dict "name" "check") }}{{ . }}</li>{{ end }}
-          </ul>
-          <p class="host-note">Local volunteers can help evaluate the location and coordinate installation with the property owner.</p>
-          <a class="button primary" href="#contact" data-interest="Host a repeater">Propose a location {{ partial "icon.html" (dict "name" "arrow") }}</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section involvement-section" id="get-involved" aria-labelledby="involvement-title">
-      <div class="wrap">
-        <div class="section-head"><p class="eyebrow">Get involved</p><h2 id="involvement-title">Find your place in the mesh.</h2><p class="section-lede">There’s a way to help whether you’re picking up your first radio or looking for a place to put one.</p></div>
-        <div class="involvement-grid">
-          {{ range $site.involvement }}
-            <article class="involvement-card">
-              <span class="step-icon">{{ partial "icon.html" (dict "name" .icon) }}</span>
-              <h3>{{ .title }}</h3><p>{{ .text }}</p>
-              {{ if .link }}<a class="text-link" href="{{ index $site.links .link }}">{{ .action }} {{ partial "icon.html" (dict "name" "external") }}</a>
-              {{ else }}<a class="text-link" href="#{{ .anchor }}" data-interest="{{ .interest }}">{{ .action }} {{ partial "icon.html" (dict "name" "arrow") }}</a>{{ end }}
-            </article>
-          {{ end }}
-        </div>
-        <div class="hardware-photos">
-          {{ range $site.hardwarePhotos }}{{ partial "photo.html" (dict "image" .) }}{{ end }}
-        </div>
       </div>
     </section>
 
     <section class="section contact-section" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-layout">
-        <div class="section-head contact-intro"><p class="eyebrow">Contact &amp; hosting</p><h2 id="contact-title">Tell us how you’d like to help.</h2><p class="section-lede">Use this demo to see what details help volunteers evaluate a site. For a real conversation, reach out through OKI Mesh Discord.</p>
-          <a class="text-link" href="{{ $site.links.discord }}">Connect on OKI Mesh Discord {{ partial "icon.html" (dict "name" "external") }}</a>
+        <div class="section-head contact-intro"><p class="eyebrow">Contact &amp; hosting</p><h2 id="contact-title">Talk with local volunteers.</h2><p class="section-lede">Have a location in mind or want to offer equipment, funding, skills or time? Reach out to Lancaster Mesh volunteers through the OKI Mesh Discord.</p>
+          <a class="button primary" href="{{ $site.links.discord }}">Connect on OKI Mesh Discord {{ partial "icon.html" (dict "name" "external") }}</a>
         </div>
         <form class="contact-form" id="contact-form" aria-describedby="form-notice" autocomplete="off">
-          <p class="form-notice" id="form-notice">Demo form. Your entries and map pin stay on this page and are cleared after submission.</p>
+          <p class="form-notice" id="form-notice">Try this demo to see what details help volunteers assess a site or plan support. Your entries and map pin stay on this page and are cleared after submission.</p>
           <noscript><p>Enable JavaScript to try the demo.</p></noscript>
           <fieldset disabled>
             <div class="form-grid">
@@ -210,7 +264,7 @@
   </dialog>
   {{- $coverage := $site.coverage -}}
   <script type="application/json" id="map-config">
-    {{ dict "boundary" ($coverage.boundary | relURL) "basemap" ($coverage.basemap | relURL) "terrain" ($coverage.terrain | relURL) "terrainBounds" $coverage.terrainBounds "snapshot" ($coverage.snapshot | relURL) "measured" (cond (ne $coverage.measuredGeoJSON "") ($coverage.measuredGeoJSON | relURL) "") "freshnessHours" $coverage.freshnessHours "towns" $coverage.towns | jsonify | safeJS }}
+    {{ dict "boundary" ($coverage.boundary | relURL) "basemap" ($coverage.basemap | relURL) "terrain" ($coverage.terrain | relURL) "terrainBounds" $coverage.terrainBounds "snapshot" ($coverage.snapshot | relURL) "measured" (cond (ne $coverage.measuredGeoJSON "") ($coverage.measuredGeoJSON | relURL) "") "defaultZoom" $coverage.defaultZoom "freshnessHours" $coverage.freshnessHours "towns" $coverage.towns | jsonify | safeJS }}
   </script>
 </body>
 </html>

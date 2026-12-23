@@ -1,4 +1,6 @@
 const attribution = '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>';
+export const observationTime = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric',
+  hour: 'numeric', minute: '2-digit', timeZoneName: 'short', timeZone: 'America/New_York' });
 
 export async function readJSON(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
@@ -44,7 +46,7 @@ function townMarker(town, index) {
 export function createMap(element, config, data, { picker = false } = {}) {
   const fullBounds = L.latLngBounds(config.terrainBounds);
   const map = L.map(element, {
-    minZoom: 8, maxZoom: 13, zoomSnap: .5, zoomDelta: .5, zoomControl: picker,
+    minZoom: 8, maxZoom: 13, zoomSnap: picker ? .5 : .1, zoomDelta: .5, zoomControl: picker,
     scrollWheelZoom: false, maxBounds: fullBounds, maxBoundsViscosity: 1,
   });
   map.attributionControl.setPrefix(false).addAttribution(attribution);
@@ -62,10 +64,13 @@ export function createMap(element, config, data, { picker = false } = {}) {
   updateTheme();
 
   const focusBounds = boundary?.getBounds().isValid() ? boundary.getBounds() : fullBounds;
+  const areaCenter = data.boundary?.properties?.center;
+  const center = Array.isArray(areaCenter) ? L.GeoJSON.coordsToLatLng(areaCenter) : focusBounds.getCenter();
   function reset() {
     map.setMinZoom(8);
     map.setMinZoom(map.getBoundsZoom(fullBounds, true));
-    map.fitBounds(focusBounds, { padding: [picker ? 20 : 24, 28], animate: false });
+    if (picker) map.fitBounds(focusBounds, { padding: [20, 28], animate: false });
+    else map.setView(center, config.defaultZoom, { animate: false });
   }
   reset();
   const towns = L.layerGroup();
@@ -84,7 +89,7 @@ export function createMap(element, config, data, { picker = false } = {}) {
   }
   map.on('zoomend resize', townDensity);
   townDensity();
-  if (!picker) L.control.scale({ metric: false, position: 'bottomleft' }).addTo(map);
+  if (!picker) L.control.scale({ metric: false, position: 'topleft' }).addTo(map);
   return { map, reset };
 }
 
@@ -95,20 +100,75 @@ export function addMeasuredLayer(map, data) {
   }).addTo(map);
 }
 
+function placeRepeaterLabels(map, markers) {
+  const container = map.getContainer();
+  const viewport = container.getBoundingClientRect();
+  const controls = container.parentElement.querySelector('.map-controls');
+  const occupied = [...container.querySelectorAll('.town-label span, .leaflet-control'), controls]
+    .filter(Boolean).map(element => element.getBoundingClientRect());
+  const pins = markers.map(({ marker, namesLabel }) => ({
+    pin: marker.getElement().getBoundingClientRect(), namesLabel,
+  }));
+  occupied.push(...pins.map(({ pin }) => pin));
+
+  for (const { pin, namesLabel } of pins) {
+    if (!namesLabel) continue;
+    namesLabel.style.visibility = 'hidden';
+    if (pin.right <= viewport.left || pin.left >= viewport.right || pin.bottom <= viewport.top || pin.top >= viewport.bottom) continue;
+
+    const { width, height } = namesLabel.getBoundingClientRect();
+    const middleX = pin.left + (pin.width - width) / 2;
+    const middleY = pin.top + (pin.height - height) / 2;
+    const above = pin.top - height - 5;
+    const below = pin.bottom + 5;
+    const positions = [[pin.right + 5, middleY], [pin.left - width - 5, middleY],
+      [middleX, above], [middleX, below],
+      [pin.left, above], [pin.right - width, above], [pin.left, below], [pin.right - width, below]];
+    const placement = positions.map(([x, y]) => new DOMRect(x, y, width, height)).find(box => (
+      box.left >= viewport.left + 4 && box.right <= viewport.right - 4
+      && box.top >= viewport.top + 4 && box.bottom <= viewport.bottom - 4
+      && !occupied.some(other => box.left < other.right + 2 && box.right > other.left - 2
+        && box.top < other.bottom + 2 && box.bottom > other.top - 2)
+    ));
+    if (!placement) continue;
+    namesLabel.style.transform = `translate(${placement.left - pin.left}px, ${placement.top - pin.top}px)`;
+    namesLabel.style.visibility = 'visible';
+    occupied.push(placement);
+  }
+}
+
 export function addRepeaterGroups(map, snapshot) {
+  const markers = [];
   for (const cell of snapshot.cells) {
     if (!Array.isArray(cell.center) || cell.center.length !== 2 || !cell.center.every(Number.isFinite)
         || !Number.isInteger(cell.known) || cell.known < 1) continue;
     const label = `${cell.known} known ${cell.known === 1 ? 'repeater' : 'repeaters'} in this area`;
+    const names = Array.isArray(cell.names) ? cell.names : [];
+    const markerContent = document.createElement('div');
     const icon = document.createElement('span');
     icon.className = 'map-node';
     icon.textContent = cell.known;
+    markerContent.append(icon);
+    let namesLabel;
+    if (names.length) {
+      namesLabel = document.createElement('span');
+      namesLabel.className = 'map-node-names';
+      namesLabel.setAttribute('aria-hidden', 'true');
+      for (const name of names) {
+        const row = document.createElement('span');
+        row.textContent = name;
+        namesLabel.append(' ', row);
+      }
+      markerContent.append(' ', namesLabel);
+    }
     const [lon, lat] = cell.center;
+    const accessibleName = names.length ? `${cell.known} ${names.join(' ')} · Repeater group` : label;
     const marker = L.marker([lat, lon], {
-      title: label,
-      icon: L.divIcon({ html: icon, className: 'node-marker', iconSize: [28, 28], iconAnchor: [14, 14] }),
+      title: accessibleName,
+      icon: L.divIcon({ html: markerContent, className: 'node-marker', iconSize: [28, 28], iconAnchor: [14, 14] }),
     }).addTo(map);
-    marker.getElement().setAttribute('aria-label', label);
+    marker.getElement().setAttribute('aria-label', accessibleName);
+    markers.push({ marker, namesLabel });
     const content = document.createElement('div');
     const headline = document.createElement('strong');
     headline.textContent = label;
@@ -117,6 +177,27 @@ export function addRepeaterGroups(map, snapshot) {
       ? `${cell.recentlySeen} seen in the ${snapshot.activeHours} hours before this snapshot.` : 'Recent observations unavailable.';
     description.textContent = `Approximate marker for a ${snapshot.gridDegrees}° grid area. ${activity}`;
     content.append(headline, description);
+    if (names.length) {
+      const list = document.createElement('p');
+      list.textContent = names.join(' · ');
+      headline.after(list);
+    }
+    const latestSeen = Date.parse(cell.latestSeen);
+    if (Number.isFinite(latestSeen)) {
+      const latest = document.createElement('p');
+      const time = document.createElement('time');
+      time.dateTime = cell.latestSeen;
+      time.textContent = observationTime.format(latestSeen);
+      latest.append('Last observed ', time);
+      content.append(latest);
+    }
     marker.bindPopup(content);
+  }
+
+  if (markers.some(({ namesLabel }) => namesLabel)) {
+    const updateLabels = () => placeRepeaterLabels(map, markers);
+    map.on('moveend resize', updateLabels);
+    updateLabels();
+    document.fonts.ready.then(updateLabels);
   }
 }

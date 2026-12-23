@@ -1,0 +1,4 @@
+headers:
+  - for: /**
+    values:
+      Cache-Control: no-cache

@@ -65,9 +65,10 @@ export async function fetchRepeaters(config, fetchPage = fetch) {
   throw new Error('CoreScope pagination returned an incomplete or overlapping repeater list.');
 }
 
-export function summarizeRepeaters(nodes, boundary, { gridDegrees, activeHours }, now = new Date()) {
+export function summarizeRepeaters(nodes, boundary, { gridDegrees, activeHours, publicRepeaterNames = {} }, now = new Date()) {
   if (!Number.isFinite(gridDegrees) || gridDegrees < 0.05) throw new Error('Use a privacy grid of at least 0.05°.');
   const cutoff = now.getTime() - activeHours * 3_600_000;
+  const publicNames = new Map(Object.entries(publicRepeaterNames));
   const cells = new Map();
   let known = 0;
   let recentlySeen = 0;
@@ -92,12 +93,17 @@ export function summarizeRepeaters(nodes, boundary, { gridDegrees, activeHours }
         [0.25, 0.25], [0.25, 0.75], [0.75, 0.25], [0.75, 0.75]];
       const center = candidates.map(([x, y]) => [(gx + x) * gridDegrees, (gy + y) * gridDegrees])
         .find(point => containsPoint(boundary, point));
-      cells.set(key, { center, known: 0, recentlySeen: 0, timed: 0 });
+      cells.set(key, { center, known: 0, recentlySeen: 0, timed: 0, latestSeen: 0, names: new Set() });
     }
     const cell = cells.get(key);
     cell.known++;
-    if (validTime) cell.timed++;
+    if (validTime) {
+      cell.timed++;
+      cell.latestSeen = Math.max(cell.latestSeen, node.seenAt);
+    }
     if (active) cell.recentlySeen++;
+    const publicName = publicNames.get(node.id);
+    if (typeof publicName === 'string' && publicName.trim()) cell.names.add(publicName.trim());
   }
   return {
     schemaVersion: 1,
@@ -105,8 +111,12 @@ export function summarizeRepeaters(nodes, boundary, { gridDegrees, activeHours }
     activeHours,
     gridDegrees,
     metrics: { known, recentlySeen: timed === known ? recentlySeen : null, latestSeen: latestSeen ? new Date(latestSeen).toISOString() : null },
-    cells: [...cells.values()].filter(cell => cell.center).map(({ center, known, recentlySeen, timed }) => ({
-      center: center.map(value => Number(value.toFixed(5))), known, recentlySeen: timed === known ? recentlySeen : null,
+    cells: [...cells.values()].filter(cell => cell.center).map(cell => ({
+      center: cell.center.map(value => Number(value.toFixed(5))),
+      known: cell.known,
+      recentlySeen: cell.timed === cell.known ? cell.recentlySeen : null,
+      latestSeen: cell.latestSeen ? new Date(cell.latestSeen).toISOString() : null,
+      names: [...cell.names].sort(),
     })),
   };
 }

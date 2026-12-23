@@ -2,7 +2,7 @@ brand:
   name: Lancaster Mesh
   region: Lancaster, Ohio
   area: Lithopolis to Logan
-  description: A volunteer-built MeshCore radio messaging network for Lancaster, Ohio, and neighboring communities.
+  description: Local volunteers building an independent communication network for Lancaster, Fairfield County and surrounding communities.
 links:
   oki: https://okimesh.org/
   discord: https://discord.okimesh.org/
@@ -13,28 +13,105 @@ links:
   mapping: https://okimesh.org/map-the-mesh/
   builds: https://docs.okimesh.org/books/hardware/page/solar-node-builds
 navigation:
-  - { label: Coverage, id: coverage }
-  - { label: How it works, id: how-it-works }
+  - { label: Our mission, id: community }
   - { label: Get involved, id: get-involved }
+  - { label: Coverage, id: coverage }
 hero:
-  eyebrow: A community radio network
+  eyebrow: A local volunteer initiative
   headline: A stronger signal.
   emphasis: A closer community.
-  description: Lancaster Mesh is a volunteer-powered radio messaging network for Lancaster, Ohio, and nearby towns. Send short messages even when cell service and the internet are out of reach.
+  description: We’re local volunteers building an independent wireless communication network across Lancaster, Fairfield County and surrounding communities. With your help, we can reach more places and give neighbors another way to stay in touch.
   image:
     src: images/sunset-overlook.webp
     alt: A town and wooded hills seen from a rocky overlook at sunset
     width: 1800
     height: 1350
+community:
+  heading: Built by neighbors, for neighbors.
+  introduction: We’re local residents, radio and technology enthusiasts, and volunteers. We put our own time, skills and resources into building a network our neighbors can use.
+  work: We build repeaters that relay messages over longer distances, design enclosures and mounts, and test where radios can reach. We’re looking for rooftops, barns and hilltops where another repeater could fill a gap.
+  image:
+    src: images/mesh-node-workbench.webp
+    alt: Two open mesh nodes with antennas and battery cells on a workbench
+    width: 1000
+    height: 1091
+    caption: Mesh nodes on the workbench
+    icon: wrench
+benefits:
+  heading: Why it matters here.
+  introduction: A short message can help you check in with a neighbor or coordinate with a group. Building the network together gives us another way to do that right here.
+  reasons:
+    - { icon: message, title: Stay in touch with neighbors, text: Use the network for quick check-ins and to coordinate with others nearby. }
+    - { icon: tower, title: Have another option during outages, text: Radios within range can exchange short messages when nearby cell or internet service is unavailable. }
+    - { icon: users, title: Work together locally, text: 'Residents and organizations can share what they know, help test coverage or offer a place for a repeater.' }
+    - { icon: radio, title: Get started with affordable equipment, text: A small radio paired with your phone puts wireless messaging within reach. }
+    - { icon: heart, title: Build locally owned infrastructure, text: Volunteers can build and maintain equipment here in the community without relying on cell carriers or internet providers to run the network. }
+involvement:
+  heading: Help grow our network.
+  introduction: Residents, businesses, landowners and community groups can all help extend coverage and bring more neighbors onto the network.
+  opportunities:
+    - icon: tower
+      title: Host a repeater
+      text: A rooftop, barn or hilltop could help messages reach places the network struggles to cover today.
+      actions:
+        - { label: See what hosting involves, anchor: host }
+    - icon: heart
+      title: Support the project
+      text: Contribute equipment, funding, skills or volunteer time. Tell us what you’re interested in and ask what the project needs.
+      actions:
+        - { label: Talk with volunteers, anchor: contact, interest: Support the project }
+    - icon: radio
+      title: Join the network
+      text: Get a radio, meet other local volunteers and send your first message on the network.
+      actions:
+        - { label: OKI Mesh radio setup guide, link: start }
+        - { label: Join OKI Mesh Discord, link: discord }
+  projects:
+    - { title: Test coverage, text: Collect radio test results on walks or drives and help identify where another repeater could make a difference., link: mapping, label: OKI Mesh coverage mapping guide }
+    - { title: Build or test hardware, text: Help build enclosures and mounts or test equipment before it goes into service., link: builds, label: OKI Mesh solar build guides }
+hosting:
+  heading: Your property could help connect our community.
+  description: A rooftop, barn, hilltop or other elevated spot with a clear view could help messages reach across a valley or fill a gap in coverage. Share a potential location and we can discuss whether it’s a good fit.
+  images:
+    - src: images/rooftop-repeater.webp
+      alt: A small solar panel and repeater antenna mounted next to a rooftop chimney
+      width: 973
+      height: 1235
+      caption: Rooftop repeater installation
+      icon: tower
+      class: host-photo
+    - src: images/solar-panel-mount.webp
+      alt: A hand holding a solar panel, external antenna, and metal mounting bracket
+      width: 900
+      height: 1200
+      caption: Solar panel and antenna mount
+      icon: sun
+      class: mount-photo
+  features:
+    - Elevation and a clear view in one or more directions
+    - Reliable sunlight and a secure mounting point
+    - A location near a gap in measured coverage
+  questions:
+    - question: How large is the equipment?
+      answer: The photos show the scale of the hardware. A setup can use a compact weatherproof enclosure, an antenna and a small solar panel. The exact size and mount depend on the site.
+    - question: Does it need electricity or internet?
+      answer: At a suitable site, a solar-powered repeater can run without an outlet or an internet connection. It needs enough sunlight to keep its battery charged.
+    - question: Who installs and maintains it?
+      answer: We’ll discuss how the equipment could be installed, who would maintain it and what access they’d need before you decide whether to host.
+    - question: Are there any costs or responsibilities?
+      answer: We’ll talk through any costs or responsibilities before you decide whether to host. Those details depend on the site and the proposed setup.
+    - question: Can the equipment be removed later?
+      answer: We’ll discuss a removal plan in advance, including who would remove the equipment and what the mounting area would look like afterward.
 coverage:
   heading: Explore the Lancaster Mesh network.
-  description: From Lithopolis through Lancaster to Logan, volunteers are building a network across the places we live, work, and travel.
+  description: See where repeaters have been observed within 15 miles of Lancaster.
   boundary: maps/service-area.geojson
   basemap: maps/local-basemap.geojson.gz
   terrain: maps/local-terrain.jpg
   terrainBounds: [[39.23, -83.94], [40.17, -81.31]]
   snapshot: network/snapshot.json
   measuredGeoJSON: ""
+  defaultZoom: 10.6
   activeHours: 24
   freshnessHours: 24
   towns:
@@ -58,9 +135,20 @@ network:
   timeoutMs: 12000
   cacheMinutes: 15
   gridDegrees: 0.05
+  publicRepeaterNames:
+    "4a0db58d6b9c259773cefb2425f7ab7977d3eddb85140903b4252aec423850ac": "Basil Western"
+    "fa27554a87b00e71b528d8a78430751146daefa46444b3e6ac7a7db553ae88d6": "Cat Tower 🐈"
+    "d969c5fba9e396b77a634b7a9c6a5b5248ccd151e481200c5941ebd951a52e7d": "DEAD POSSUM"
+    "a24b2e6795ae733df2b4528070034b849ab9a61fe0d42e993e8060580a6b78d4": "LITHOPOLIS 1"
+    "6ee4814a32c2382caab51d8457c7846712c6d87d8602cf90e68c4c375aeb4285": "OH.FAI.Lancaster"
+    "31152d352645fa607433ccdc678097ddd68ad819d5d2bebbec4e953301fa8839": "Orchard Hill"
+    "66656e44b08d31e63348643291a4a2f2f1e22c9aa9aaa58b56b563487aa57641": "Pleasantville/SR158"
+    "d1ee435d156c3eb6f15dc3d4a4a6f1279c09cfe6470efc6ebf7fb42d1af37ce2": "ShimpsHill Rptr Lancast"
+    "1a262029a3a22c1f5761465ffaa902ba704d4d36735578574554af5d0c1de045": "Stringtown Ridge"
+    "c5b10bbb7d0f07e921eda906fb87580662ef24e4e9200daba539dee9bc723bbf": "Weidner’s Corner"
 explainer:
   heading: How does MeshCore work?
-  description: MeshCore is software that lets small, low-power radios pass short text messages over the air. An affordable pocket radio paired with your phone is enough to get started.
+  description: MeshCore is the software our radios use to send short texts. A pocket radio paired with your phone is enough to get started.
   image:
     src: images/mesh-node-enclosure.webp
     alt: A radio circuit board and its cables inside an open weatherproof enclosure with an antenna
@@ -72,42 +160,8 @@ explainer:
     - { icon: send, title: Send a message, text: Type a short text on your phone. Your paired radio sends it out over the air. }
     - { icon: tower, title: Repeaters pass it along, text: Volunteers place repeaters where they can hear farther and relay messages beyond a single radio’s reach. }
     - { icon: message, title: Another radio receives it, text: Someone in range of your radio or a chain of repeaters can receive the text without a cell tower or Wi-Fi. }
-hosting:
-  heading: Good sites make a stronger network.
-  description: A barn, rooftop, or hilltop with a clear view could help connect radios across a valley or around a coverage gap. A small solar-powered repeater can work at suitable sites without a wired power or internet connection.
-  image:
-    src: images/rooftop-repeater.webp
-    alt: A small solar panel and repeater antenna mounted next to a rooftop chimney
-    width: 973
-    height: 1235
-    caption: Rooftop repeater installation
-    icon: sun
-  features:
-    - Elevation and a clear view in one or more directions
-    - Reliable sunlight and a secure mounting point
-    - A location near a gap in measured coverage
-involvement:
-  - { icon: radio, title: Set up a radio, text: Choose an affordable radio and follow OKI Mesh’s setup guide to get on the air., link: start, action: OKI Mesh radio setup guide }
-  - { icon: users, title: Join the conversation, text: Meet local and regional volunteers in the OKI Mesh Discord., link: discord, action: Join OKI Mesh Discord }
-  - { icon: tower, title: Host a repeater, text: Share a potential location. Volunteers can help assess the site and coordinate next steps., anchor: contact, action: Explore hosting, interest: Host a repeater }
-  - { icon: heart, title: Donate or support, text: Ask the community about equipment needs or ways to help cover local build costs., link: discord, action: Ask in OKI Mesh Discord }
-  - { icon: wrench, title: Build and test hardware, text: 'Help with enclosures, mounts, bench tests, and field testing.', link: builds, action: OKI Mesh solar build guides }
-  - { icon: map, title: Map coverage, text: Collect radio test results on walks or drives and help identify where coverage could improve., link: mapping, action: OKI Mesh coverage mapping guide }
-hardwarePhotos:
-  - src: images/solar-panel-mount.webp
-    alt: A hand holding a solar panel, external antenna, and metal mounting bracket
-    width: 900
-    height: 1200
-    caption: Solar panel and antenna mount
-    icon: sun
-  - src: images/mesh-node-workbench.webp
-    alt: Two open mesh nodes with antennas and battery cells on a workbench
-    width: 1000
-    height: 1091
-    caption: Mesh nodes on the workbench
-    icon: wrench
 contact:
-  interests: [Host a repeater, Set up my first radio, Donate or support, Build or test hardware, Map coverage, Other]
+  interests: [Host a repeater, Support the project, Set up my first radio, Build or test hardware, Map coverage, Other]
   properties: [Home or residential building, Farm or barn, Business or commercial site, Community building, Elevated land, Other]
 regional:
   heading: Connect with OKI Mesh.
