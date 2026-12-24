@@ -121,12 +121,21 @@ h3 { margin: 0; line-height: 1.2; letter-spacing: -.025em; font-weight: 600; }
 .coverage-tab { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; }
 .coverage-tab:hover, .coverage-tab[aria-selected="true"] { color: var(--accent); border-color: var(--strong-line); }
 .coverage-tab[aria-selected="true"] { background: var(--icon-bg); }
-.meshmapper-frame { display: block; width: 100%; border: 0; }
+.map-embed { display: block; width: 100%; border: 0; }
 .meshmapper-note { margin: 12px 0 4px; color: var(--muted); font-size: 14px; }
 .map-column { min-width: 0; border-right: 1px solid var(--line); }
 .map-frame { position: relative; }
 .map-canvas { height: 480px; background: #1b2b23; color: #edf4e4; font-family: var(--font); }
 [data-theme="light"] .map-canvas { background: #dce5d5; color: #1b2b23; }
+/* CoreScope hides its key and packet console when its frame is 640px wide or less. */
+.live-panel { grid-template-columns: minmax(0, 641px) minmax(0, 1fr); }
+.live-panel .map-embed { height: 600px; }
+.live-key { margin: 14px 0 10px; border-top: 1px solid var(--line); }
+.live-key > div { padding: 13px 0; border-bottom: 1px solid var(--line); }
+.live-key dt { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+.live-key dd { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+.legend-repeater { width: 9px; height: 9px; border-radius: 50%; background: #dc2626; border: 1px solid #fff; }
+.legend-activity { width: 17px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #22c55e, #3b82f6); }
 .map-loading { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
 .map-controls { position: absolute; z-index: 600; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 4px; }
 .map-controls .control { box-shadow: 0 2px 9px #121c1855; }
@@ -286,7 +295,7 @@ dialog p { margin: 8px 0; color: var(--muted); font-size: 14px; }
   .header-inner { gap: 16px; }
   .main-nav { gap: 18px; }
   .header-actions { gap: 5px; }
-  .map-panel { grid-template-columns: minmax(0, 1fr) 237px; }
+  .map-panel, .live-panel { grid-template-columns: minmax(0, 1fr) 237px; }
   .map-summary { padding-inline: 16px; }
 }
 @media (max-width: 735px) {
@@ -311,9 +320,10 @@ dialog p { margin: 8px 0; color: var(--muted); font-size: 14px; }
   .split-head { display: block; }
   .split-head .text-link { margin-top: 6px; }
   .section-lede { font-size: 16px; }
-  .map-panel, .community-layout, .benefits-layout, .explainer-layout, .host-layout, .host-footprint, .hosting-steps, .contact-layout, .regional-layout, .hosting-questions { grid-template-columns: minmax(0, 1fr); }
+  .map-panel, .live-panel, .community-layout, .benefits-layout, .explainer-layout, .host-layout, .host-footprint, .hosting-steps, .contact-layout, .regional-layout, .hosting-questions { grid-template-columns: minmax(0, 1fr); }
   .map-column { border-right: 0; border-bottom: 1px solid var(--line); }
   .map-canvas { height: 350px; }
+  .live-panel .map-embed { height: 520px; }
   .map-summary { padding: 17px; }
   .metric-list { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
   .metric-list > div { grid-template-columns: 1fr; align-items: start; align-content: start; row-gap: 5px; }

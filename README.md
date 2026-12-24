@@ -58,7 +58,9 @@ Map markers represent coarse grid cells at least 0.05° across. Reviewed public 
 
 The map opens with Lithopolis, Lancaster, and Logan in view and has a separate 3 mi scale view centered on Lancaster. The community section and the map show progress from the same saved CoreScope snapshot.
 
-The second coverage tab loads the read-only OKI Mesh embed around Lancaster when selected. Its sidebar labels the local counts as CoreScope observations. MeshMapper’s full map provides regional statistics through its Leaderboard menu. To add a tab, register its `id` and `label` in `coverage.views` in `data/site.yaml` and add a matching partial in `layouts/partials/coverage/`. The `coverage.measuredGeoJSON` setting can point to an authorized same-origin measurement layer. Local measured-coverage totals require an authorized data source such as the MeshMapper Coverage API. See the [MeshMapper embedding guide](https://wiki.meshmapper.net/embedding/), [regional statistics guide](https://wiki.meshmapper.net/leaderboards/), and [API access](https://wiki.meshmapper.net/api-keys/).
+The “Live activity” tab loads CoreScope’s live page centered on Lancaster when selected. Its position and zoom come from `coverage.liveEmbed` in `data/site.yaml`. The frame stays 640px wide or less because the live page hides its key and packet console at that width.
+
+The “MeshMapper coverage” tab loads the read-only OKI Mesh embed around Lancaster when selected. Its sidebar labels the local counts as CoreScope observations. MeshMapper’s full map provides regional statistics through its Leaderboard menu. To add a tab, register its `id` and `label` in `coverage.views` in `data/site.yaml` and add a matching partial in `layouts/partials/coverage/`. The `coverage.measuredGeoJSON` setting can point to an authorized same-origin measurement layer. Local measured-coverage totals require an authorized data source such as the MeshMapper Coverage API. See the [MeshMapper embedding guide](https://wiki.meshmapper.net/embedding/), [regional statistics guide](https://wiki.meshmapper.net/leaderboards/), and [API access](https://wiki.meshmapper.net/api-keys/).
 
 ## Map and imagery sources
 

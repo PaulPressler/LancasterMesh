@@ -1,0 +1,19 @@
+{{ $site := . }}
+<div class="map-panel live-panel">
+  <div class="map-column">
+    <template data-map-embed>
+      <iframe class="map-canvas map-embed" title="OKI Mesh live radio activity around Lancaster" src="{{ $site.coverage.liveEmbed }}"></iframe>
+    </template>
+  </div>
+  <aside class="map-summary" aria-labelledby="live-title">
+    <div class="snapshot-label" id="live-title">{{ partial "icon.html" (dict "name" "radio") }} Live around Lancaster</div>
+    <p class="meshmapper-note">Watch radio activity appear on the map as OKI Mesh’s listening stations hear it.</p>
+    <dl class="live-key">
+      <div><dt><span class="legend-repeater"></span> Red dots</dt><dd>Repeaters that pass messages along.</dd></div>
+      <div><dt><span class="legend-activity"></span> Pulses and moving lines</dt><dd>Radio activity traveling from one point to the next. Quiet spells are normal.</dd></div>
+      <div><dt>Counters</dt><dd>Totals for all of OKI Mesh, not just the Lancaster area.</dd></div>
+    </dl>
+    <a class="text-link" href="{{ $site.coverage.liveEmbed }}">Open the live map full size {{ partial "icon.html" (dict "name" "external") }}</a>
+  </aside>
+</div>
+<p class="map-caption">Live map from OKI Mesh CoreScope. It needs an internet connection. If it’s slow to load, try the full-size map.</p>

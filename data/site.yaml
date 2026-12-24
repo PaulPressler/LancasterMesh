@@ -157,7 +157,9 @@ coverage:
   views:
     - { id: repeaters, label: Repeater map }
     - { id: meshmapper, label: MeshMapper coverage }
+    - { id: live, label: Live activity }
   meshmapperEmbed: 'https://okimesh.meshmapper.net/embed.php?lat=39.68&lon=-82.60&meters=68000&geofence=0&repeaters=0'
+  liveEmbed: 'https://map.okimesh.org/#/live?lat=39.7137&lon=-82.5993&zoom=10'
   boundary: maps/service-area.geojson
   basemap: maps/local-basemap.geojson.gz
   terrain: maps/local-terrain.jpg
