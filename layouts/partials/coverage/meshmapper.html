@@ -1,0 +1,20 @@
+{{ $site := . }}
+<div class="map-panel">
+  <div class="map-column">
+    <template data-map-embed>
+      <iframe class="map-canvas meshmapper-frame" title="OKI Mesh measured radio coverage near Lancaster" src="{{ $site.coverage.meshmapperEmbed }}"></iframe>
+    </template>
+  </div>
+  <aside class="map-summary" aria-labelledby="meshmapper-title">
+    <div class="snapshot-label" id="meshmapper-title">{{ partial "icon.html" (dict "name" "map") }} OKI Mesh measured coverage</div>
+    <p class="meshmapper-note">MeshMapper shows radio tests collected by volunteers.</p>
+    <a class="text-link" href="{{ $site.links.measured }}">Open Lancaster on OKI Mesh MeshMapper {{ partial "icon.html" (dict "name" "external") }}</a>
+    <p class="meshmapper-note">In the full map, use Settings for dark mode and Region → Leaderboard for regional statistics.</p>
+    <p class="snapshot-state">Local network context · OKI Mesh CoreScope</p>
+    <dl class="metric-list">
+      <div><dt>Known local repeaters</dt><dd class="metric-value" data-core-known>—</dd></div>
+      <div><dt>Recently observed</dt><dd class="metric-value" data-core-recent>—</dd><dd class="metric-note" data-core-window>Seen before the saved snapshot</dd></div>
+    </dl>
+  </aside>
+</div>
+<p class="map-caption">Read-only map from MeshMapper. The local counts describe repeater observations in the 15-mile area.</p>

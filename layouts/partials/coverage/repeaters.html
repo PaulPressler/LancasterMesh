@@ -1,0 +1,34 @@
+{{ $site := . }}
+<div class="map-panel">
+  <div class="map-column">
+    <div class="map-frame">
+      <div id="coverage-map" class="map-canvas" role="region" aria-label="Interactive Lancaster-area map">
+        <p class="map-loading" id="map-loading">The local map requires JavaScript. Use the OKI Mesh measured coverage link to view coverage on MeshMapper.</p>
+      </div>
+      <div class="map-controls" aria-label="Map controls" hidden>
+        <button type="button" class="control" data-map="in" aria-label="Zoom in">{{ partial "icon.html" (dict "name" "plus") }}</button>
+        <button type="button" class="control" data-map="out" aria-label="Zoom out">{{ partial "icon.html" (dict "name" "minus") }}</button>
+        <button type="button" class="control" data-map="lancaster" aria-label="Zoom in on Lancaster" title="Lancaster · 3 mi scale">{{ partial "icon.html" (dict "name" "target") }}</button>
+      </div>
+    </div>
+    <ul class="map-legend" aria-label="Map legend">
+      <li><span class="legend-area"></span> 15-mile radius</li>
+      <li><span class="legend-node"></span> Repeater groups · select for details</li>
+      <li id="measured-legend" hidden><span class="legend-measured"></span> Measured coverage</li>
+    </ul>
+  </div>
+  <aside class="map-summary" aria-labelledby="snapshot-title">
+    <div class="snapshot-label" id="snapshot-title">{{ partial "icon.html" (dict "name" "tower") }} Network snapshot</div>
+    <p class="snapshot-state" id="snapshot-state" role="status">Snapshot unavailable</p>
+    <dl class="metric-list">
+      <div><dt>Known repeaters</dt><dd class="metric-value" id="known-repeaters">—</dd><dd class="metric-note">Geolocated in the service area</dd></div>
+      <div><dt>Recently observed</dt><dd class="metric-value" id="recent-repeaters">—</dd><dd class="metric-note" id="recent-definition">Seen in the {{ $site.coverage.activeHours }} hours before the snapshot</dd></div>
+    </dl>
+    <dl class="snapshot-times">
+      <div><dt>Latest repeater observation</dt><dd><time id="latest-observation">—</time></dd></div>
+      <div><dt>Last data fetch</dt><dd><time id="snapshot-date">—</time></dd></div>
+    </dl>
+    <a class="text-link" href="{{ $site.links.live }}">OKI Mesh live network map {{ partial "icon.html" (dict "name" "external") }}</a>
+  </aside>
+</div>
+<p class="map-caption" id="coverage-note">The circle marks the area used for the repeater count. OKI Mesh’s MeshMapper view shows where volunteers have tested coverage.</p>

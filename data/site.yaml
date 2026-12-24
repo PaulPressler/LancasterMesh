@@ -122,6 +122,10 @@ hosting:
 coverage:
   heading: Explore the Lancaster Mesh network.
   description: See where repeaters have been observed between Lithopolis and Logan within a 15-mile radius centered just southeast of Lancaster.
+  views:
+    - { id: repeaters, label: Repeater map }
+    - { id: meshmapper, label: MeshMapper coverage }
+  meshmapperEmbed: 'https://okimesh.meshmapper.net/embed.php?lat=39.68&lon=-82.60&meters=68000&geofence=0&repeaters=0'
   boundary: maps/service-area.geojson
   basemap: maps/local-basemap.geojson.gz
   terrain: maps/local-terrain.jpg

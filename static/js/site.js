@@ -38,6 +38,38 @@ document.querySelector('.site-header').addEventListener('keydown', event => {
   }
 });
 
+const coverageViews = document.querySelector('[data-coverage-views]');
+const tabList = coverageViews.querySelector('[role="tablist"]');
+const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+
+function selectCoverageTab(selected) {
+  for (const tab of tabs) {
+    const active = tab === selected;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    panel.hidden = !active;
+    if (active) {
+      const embed = panel.querySelector('template[data-map-embed]');
+      if (embed) embed.replaceWith(embed.content.cloneNode(true));
+    }
+  }
+  coverageViews.dispatchEvent(new Event('coverageviewchange'));
+}
+
+tabList.hidden = false;
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectCoverageTab(tab));
+  tab.addEventListener('keydown', event => {
+    const next = { ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+      ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+    if (!Number.isInteger(next)) return;
+    event.preventDefault();
+    tabs[next].focus();
+    selectCoverageTab(tabs[next]);
+  });
+});
+
 const mapData = Promise.all([config.boundary, config.basemap].map(url => readJSON(url).catch(() => null)))
   .then(([boundary, basemap]) => ({ boundary, basemap }));
 
@@ -54,6 +86,9 @@ function renderSnapshot(snapshot) {
   document.querySelector('#known-repeaters').textContent = snapshot.metrics.known;
   document.querySelector('#recent-repeaters').textContent = snapshot.metrics.recentlySeen ?? '—';
   document.querySelector('#recent-definition').textContent = `Seen in the ${snapshot.activeHours} hours before the snapshot`;
+  document.querySelector('[data-core-known]').textContent = snapshot.metrics.known;
+  document.querySelector('[data-core-recent]').textContent = snapshot.metrics.recentlySeen ?? '—';
+  document.querySelector('[data-core-window]').textContent = `Seen in the ${snapshot.activeHours} hours before the snapshot`;
   for (const [id, value] of [['#snapshot-date', snapshot.fetchedAt], ['#latest-observation', snapshot.metrics.latestSeen]]) {
     if (!Number.isFinite(Date.parse(value))) continue;
     const time = document.querySelector(id);
@@ -82,7 +117,14 @@ if (globalThis.L) {
       return;
     }
     loading.remove();
-    const { map, zoomToLancaster } = createMap(node, config, data);
+    const { map, reset, zoomToLancaster } = createMap(node, config, data);
+    let needsInitialFit = !node.offsetWidth;
+    coverageViews.addEventListener('coverageviewchange', () => {
+      if (!node.offsetWidth) return;
+      map.invalidateSize({ pan: false });
+      if (needsInitialFit) reset();
+      needsInitialFit = false;
+    });
     const controls = document.querySelector('.map-controls');
     const zoomIn = controls.querySelector('[data-map="in"]');
     const zoomOut = controls.querySelector('[data-map="out"]');
