@@ -100,7 +100,7 @@ if (globalThis.L) {
       if (!measured) return;
       addMeasuredLayer(map, measured);
       document.querySelector('#measured-legend').hidden = false;
-      document.querySelector('#coverage-note').textContent = 'The circle shows distance from Lancaster. The measured layer shows on-the-air tests.';
+      document.querySelector('#coverage-note').textContent = 'The circle marks the area used for the repeater count. The measured layer shows on-the-air tests.';
     });
     snapshotLoad.then(snapshot => { if (snapshot) addRepeaterGroups(map, snapshot); });
   });

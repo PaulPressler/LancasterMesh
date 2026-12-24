@@ -121,7 +121,7 @@ hosting:
       answer: We’ll discuss a removal plan in advance, including who would remove the equipment and what the mounting area would look like afterward.
 coverage:
   heading: Explore the Lancaster Mesh network.
-  description: See where repeaters have been observed within 15 miles of Lancaster.
+  description: See where repeaters have been observed between Lithopolis and Logan within a 15-mile radius centered just southeast of Lancaster.
   boundary: maps/service-area.geojson
   basemap: maps/local-basemap.geojson.gz
   terrain: maps/local-terrain.jpg

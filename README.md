@@ -30,7 +30,7 @@ The refresh command needs internet access. The site uses the included snapshot u
 | `layouts/` | Hugo landing page and shared icon markup |
 | `assets/css/site.css` | Tailwind CSS 4 entry point, theme tokens, and component styles |
 | `static/js/` | Vanilla JavaScript for navigation, themes, Leaflet, and the demo form |
-| `static/maps/service-area.geojson` | The map outline and repeater count use a 15-mile radius around Lancaster, represented as a GeoJSON polygon in longitude, latitude order. |
+| `static/maps/service-area.geojson` | The map outline and repeater count use a 15-mile radius centered just southeast of Lancaster to include Lithopolis and Logan, represented as a GeoJSON polygon in longitude, latitude order. |
 | `scripts/corescope.mjs` | CoreScope adapter, geographic filtering, and privacy-preserving aggregation |
 | `scripts/refresh-network.mjs` | On-demand refresh and atomic replacement of the public snapshot |
 | `static/network/snapshot.json` | Versioned site data that the browser reads without a CoreScope connection |

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-23T22:49:57.297Z",
+  "fetchedAt": "2026-12-24T00:24:43.487Z",
   "activeHours": 24,
   "gridDegrees": 0.05,
   "metrics": {
     "known": 10,
     "recentlySeen": 9,
-    "latestSeen": "2026-12-23T22:49:32.000Z"
+    "latestSeen": "2026-12-24T00:23:31.000Z"
   },
   "cells": [
     {
@@ -28,7 +28,7 @@
       ],
       "known": 1,
       "recentlySeen": 1,
-      "latestSeen": "2026-12-23T22:49:32.000Z",
+      "latestSeen": "2026-12-24T00:23:31.000Z",
       "names": [
         "Cat Tower 🐈"
       ]
@@ -40,7 +40,7 @@
       ],
       "known": 2,
       "recentlySeen": 2,
-      "latestSeen": "2026-12-23T22:32:15.000Z",
+      "latestSeen": "2026-12-24T00:21:08.000Z",
       "names": [
         "DEAD POSSUM",
         "ShimpsHill Rptr Lancast"
@@ -53,7 +53,7 @@
       ],
       "known": 1,
       "recentlySeen": 1,
-      "latestSeen": "2026-12-23T08:00:14.000Z",
+      "latestSeen": "2026-12-23T23:50:03.000Z",
       "names": [
         "LITHOPOLIS 1"
       ]
@@ -77,7 +77,7 @@
       ],
       "known": 2,
       "recentlySeen": 2,
-      "latestSeen": "2026-12-23T22:49:32.000Z",
+      "latestSeen": "2026-12-24T00:12:45.000Z",
       "names": [
         "Orchard Hill",
         "Stringtown Ridge"
@@ -108,5 +108,5 @@
       ]
     }
   ],
-  "signature": "29ac0f56f193889caa255d8043e6e3d63f165def6e95f1af3de6131c8a810311"
+  "signature": "daf3f5ea3d8138d65b6d8713c9ab2a0c42b781d8cef5349a7d592e59467da6a5"
 }

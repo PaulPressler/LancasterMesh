@@ -67,7 +67,8 @@ export function createMap(element, config, data, { picker = false } = {}) {
   const areaCenter = data.boundary?.properties?.center;
   const center = Array.isArray(areaCenter) ? L.GeoJSON.coordsToLatLng(areaCenter) : focusBounds.getCenter();
   const overview = L.latLngBounds(config.towns.filter(town => town.major).map(town => [town.lat, town.lon]));
-  const zoomToLancaster = () => map.setView(center, config.lancasterZoom, { animate: false });
+  const lancaster = config.towns.find(town => town.name === 'Lancaster');
+  const zoomToLancaster = () => map.setView(lancaster ? [lancaster.lat, lancaster.lon] : center, config.lancasterZoom, { animate: false });
   function reset() {
     map.setMinZoom(8);
     map.setMinZoom(map.getBoundsZoom(fullBounds, true));
