@@ -11,7 +11,9 @@ npm ci
 npm run dev
 ```
 
-The initial dependency install needs internet access. The landing page, terrain map, and saved snapshot work locally once dependencies are installed. The dev server binds to `127.0.0.1`. `npm run build` creates the static site in `public/`. To build for a different origin or subdirectory, set `baseURL` in `hugo.yaml` or pass `npm run build -- --baseURL https://example.com/subdirectory/`. The proof of concept was built for local review and has no public deployment.
+The initial dependency install needs internet access. The landing page, terrain map, and saved snapshot work locally once dependencies are installed. The dev server binds to `127.0.0.1`. `npm run build` creates the static site in `public/`. To build for a different origin or subdirectory, set `baseURL` in `hugo.yaml` or pass `npm run build -- --baseURL https://example.com/subdirectory/`.
+
+GitHub Actions builds, tests, and deploys the site on pushes to `main`. The public site uses the repeater snapshot committed to the repository. [Lancaster Mesh public preview](https://paulpressler.github.io/LancasterMesh/)
 
 ```sh
 npm test
