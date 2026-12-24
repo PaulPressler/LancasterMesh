@@ -37,7 +37,7 @@ The refresh command needs internet access. The site uses the included snapshot u
 | `scripts/refresh-network.mjs` | On-demand refresh and atomic replacement of the public snapshot |
 | `static/network/snapshot.json` | Versioned site data that the browser reads without a CoreScope connection |
 
-The contact form is a demonstration. The browser holds entries and a proposed pin in page memory while a visitor tries the form. Demo submission clears both. The form has no endpoint, its controls have no submission names, and the optional pin picker uses only local map assets. The theme preference is the only value this site writes to browser storage. OKI Mesh Discord is the route for real inquiries and donations.
+The contact form is a demonstration. The browser holds entries and a proposed pin in page memory while a visitor tries the form. Demo submission clears both. The form has no endpoint, its controls have no submission names, and the optional pin picker uses only local map assets. The theme preference is the only value this site writes to browser storage. The Fairfield County channel on the OKI Mesh Discord is the route for real inquiries and donations.
 
 ## CoreScope and coverage
 
@@ -64,6 +64,6 @@ The second coverage tab loads the read-only OKI Mesh embed around Lancaster when
 
 The local cartography is a simplified, gzipped GeoJSON extract of public OpenFreeMap vector tiles, styled in Leaflet. The relief image derives from elevations in the Terrarium tiles dataset. The browser makes no tile-service requests. Attribution is also visible on the maps. See [OpenStreetMap data and ODbL attribution](https://www.openstreetmap.org/copyright), [OpenFreeMap](https://openfreemap.org/), [OpenMapTiles](https://openmaptiles.org/), and [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/).
 
-The site uses five user-supplied images, sized for the web. The photo paths, alt text, and captions are in `data/site.yaml`.
+The site uses ten user-supplied images, cropped and sized for the web. Some were cropped and lightly edited with ChatGPT before being added. The group chat is an example conversation. The photo paths, alt text, and captions are in `data/site.yaml`.
 
 The layout and typography drew on the [OKI Mesh site](https://okimesh.org/), its [website source](https://github.com/OKI-Mesh/oki-mesh-website), and its [design standard](https://github.com/OKI-Mesh/oki-mesh-website/blob/main/DESIGN.md). The standalone Hugo site keeps the map and data adapter separate from the presentation so terrain analysis, measured layers, and historical metrics can be added when suitable data is available.

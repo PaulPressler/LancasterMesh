@@ -49,7 +49,7 @@
         <p class="hero-description">{{ $site.hero.description }}</p>
         <div class="hero-actions flex flex-wrap items-center">
           <a href="#get-involved" class="button primary">Help Grow Our Network {{ partial "icon.html" (dict "name" "arrow") }}</a>
-          <a href="#coverage" class="button secondary">{{ partial "icon.html" (dict "name" "map") }} Explore local coverage</a>
+          <a href="#coverage" class="button secondary">{{ partial "icon.html" (dict "name" "map") }} Explore the local network</a>
         </div>
       </div>
       <div class="wrap hero-foot" aria-label="Local network area">
@@ -64,7 +64,7 @@
           <h2 id="community-title">{{ $site.community.heading }}</h2>
           <p class="section-lede">{{ $site.community.introduction }}</p>
           <p class="section-lede">{{ $site.community.work }}</p>
-          <p class="section-lede">We can custom-build repeaters or buy them assembled. <a class="inline-link" href="{{ $site.links.seeed }}">Seeed Studio</a> offers a MeshCore model, and <a class="inline-link" href="{{ $site.links.peakmesh }}">PeakMesh</a> makes solar-powered repeaters. {{ $site.community.participation }}</p>
+          <p class="section-lede">We can custom-build repeaters or buy them assembled. <a class="inline-link" href="{{ $site.links.seeed }}">Seeed Studio</a> offers a MeshCore model, and <a class="inline-link" href="{{ $site.links.peakmesh }}">PeakMesh</a> sells a solar-powered model that can run MeshCore. Ask for MeshCore repeater firmware when you order. {{ $site.community.participation }}</p>
         </div>
         {{ partial "photo.html" (dict "image" $site.community.image "class" "community-photo") }}
       </div>
@@ -72,7 +72,7 @@
         <dl>
           <div data-progress-snapshot hidden><dt>Repeaters recorded in the area</dt><dd id="progress-known-repeaters" class="metric-value"></dd></div>
           <div data-progress-snapshot hidden><dt id="progress-recent-label">Recently observed repeaters</dt><dd id="progress-recent-repeaters" class="metric-value"></dd></div>
-          <div><dt>Repeaters ready to install</dt><dd id="progress-ready-repeaters" class="metric-value">{{ $site.community.readyToInstall }}</dd></div>
+          <div><dt>Repeaters awaiting a home</dt><dd id="progress-ready-repeaters" class="metric-value">{{ $site.community.readyToInstall }}</dd></div>
         </dl>
         <div>
           <p data-progress-snapshot hidden>Recorded and observed counts from OKI Mesh CoreScope <time id="progress-snapshot-date"></time></p>
@@ -86,9 +86,6 @@
         <div>
           <h2 id="benefits-title">{{ $site.benefits.heading }}</h2>
           <p class="section-lede">{{ $site.benefits.introduction }}</p>
-          {{ partial "photo.html" (dict "image" $site.benefits.image "class" "applications-photo") }}
-        </div>
-        <div>
           <ul class="benefits-list">
             {{ range $site.benefits.reasons }}
               <li>
@@ -99,6 +96,10 @@
           </ul>
           <div class="use-cases">{{ partial "icon.html" (dict "name" "message") }}<div>{{ .Content }}</div></div>
         </div>
+        {{ partial "photo.html" (dict "image" $site.benefits.image "class" "phone-photo") }}
+      </div>
+      <div class="wrap everyday-photos">
+        {{ range $site.benefits.photos }}{{ partial "photo.html" (dict "image" .) }}{{ end }}
       </div>
     </section>
 
@@ -170,6 +171,9 @@
             </ul>
             <p>Anyone can host, with or without radio experience. Hosting equipment operated under <a class="inline-link" href="{{ $site.links.part15 }}">FCC Part 15</a> requires no individual radio license.</p>
           </div>
+          <div class="host-photos">
+            {{ range $site.hosting.photos }}{{ partial "photo.html" (dict "image" .) }}{{ end }}
+          </div>
         </div>
         <div class="hosting-questions">
           <h3>Questions about hosting</h3>
@@ -185,11 +189,11 @@
     <section class="section network-section" id="coverage" aria-labelledby="coverage-title">
       <div class="wrap">
         <div class="section-head split-head">
-          <div><p class="eyebrow">Local coverage</p><h2 id="coverage-title">{{ $site.coverage.heading }}</h2><p class="section-lede">{{ $site.coverage.description }}</p></div>
+          <div><p class="eyebrow">Local Network</p><h2 id="coverage-title">{{ $site.coverage.heading }}</h2><p class="section-lede">{{ $site.coverage.description }}</p></div>
           <a class="text-link" href="{{ $site.links.measured }}">View OKI Mesh measured coverage {{ partial "icon.html" (dict "name" "external") }}</a>
         </div>
         <div class="coverage-views" data-coverage-views>
-          <div class="coverage-tabs" role="tablist" aria-label="Coverage maps" hidden>
+          <div class="coverage-tabs" role="tablist" aria-label="Local network maps" hidden>
             {{ range $index, $view := $site.coverage.views }}
               <button type="button" class="coverage-tab" role="tab" id="coverage-tab-{{ $view.id }}" aria-controls="coverage-view-{{ $view.id }}" aria-selected="{{ eq $index 0 }}" tabindex="{{ if eq $index 0 }}0{{ else }}-1{{ end }}">{{ $view.label }}</button>
             {{ end }}
@@ -222,7 +226,7 @@
 
     <section class="section contact-section" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-layout">
-        <div class="section-head contact-intro"><p class="eyebrow">Contact &amp; hosting</p><h2 id="contact-title">Talk with local volunteers.</h2><p class="section-lede">Have a location in mind or want to offer equipment, funding, skills or time? Reach out to Lancaster Mesh volunteers through the OKI Mesh Discord.</p>
+        <div class="section-head contact-intro"><p class="eyebrow">Contact &amp; hosting</p><h2 id="contact-title">Talk with local volunteers.</h2><p class="section-lede">Have a location in mind or want to offer equipment, funding, skills or time? Join the OKI Mesh Discord and say hello in the Fairfield County channel, where you can connect with volunteers from around Lancaster.</p>
           <a class="button primary" href="{{ $site.links.discord }}">Connect on OKI Mesh Discord {{ partial "icon.html" (dict "name" "external") }}</a>
         </div>
         <form class="contact-form" id="contact-form" aria-describedby="form-notice" autocomplete="off">

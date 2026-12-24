@@ -18,7 +18,7 @@ links:
 navigation:
   - { label: Our mission, id: community }
   - { label: Get involved, id: get-involved }
-  - { label: Coverage, id: coverage }
+  - { label: Local network, id: coverage }
 hero:
   eyebrow: A local volunteer initiative
   headline: A stronger signal.
@@ -44,14 +44,33 @@ community:
     icon: wrench
 benefits:
   heading: How neighbors can use it.
-  introduction: A small MeshCore radio paired with your phone gives you another way to send a short message when others are within radio range.
+  introduction: A small MeshCore radio paired with your phone gives you another way to send a short message when others are within radio range. Once you have a compatible radio, there’s no monthly subscription and no fee to use the network.
   image:
-    src: images/rooftop-repeater.webp
-    alt: A small solar panel and repeater antenna mounted next to a rooftop chimney
-    width: 973
-    height: 1235
-    caption: Rooftop repeater installation
-    icon: tower
+    src: images/example-conversation.webp
+    alt: Example group chat on a phone. During an outage, neighbors report no power or cell service, offer to pick up supplies and ask for bottled water.
+    width: 874
+    height: 1799
+    caption: Example outage group chat
+    icon: message
+  photos:
+    - src: images/sunset-mesh-radio.webp
+      alt: A hand holding a small MeshCore radio at a rocky overlook, with a town and autumn trees below at sunset
+      width: 1448
+      height: 1086
+      caption: At the overlook
+      icon: map
+    - src: images/radio-in-vehicle.webp
+      alt: A pocket-sized mesh radio with a short antenna mounted beside a car’s steering wheel
+      width: 800
+      height: 1000
+      caption: On the road
+      icon: radio
+    - src: images/radio-at-work.webp
+      alt: A blue MeshCore radio beside a travel mug on the console of a work machine
+      width: 982
+      height: 1228
+      caption: On the job
+      icon: users
   reasons:
     - { icon: message, title: Around the neighborhood, text: Check in with a neighbor or let the group know when you’re bringing supplies to a community event. }
     - { icon: radio, title: On the farm, text: Send an update from a field or barn when someone elsewhere on the property is within reach. }
@@ -74,7 +93,7 @@ involvement:
         - { label: Talk with volunteers, anchor: contact, interest: Support the project }
     - icon: radio
       title: Join the network
-      text: Get a radio, meet other local volunteers and send your first message on the network.
+      text: Pick up a compatible radio and you’re set, with no monthly bill. Local volunteers in the Fairfield County channel on the OKI Mesh Discord can help you send your first message.
       actions:
         - { label: OKI Mesh radio setup guide, link: start }
         - { label: Join OKI Mesh Discord, link: discord }
@@ -91,6 +110,19 @@ hosting:
     height: 1200
     caption: Solar panel and antenna mount
     icon: sun
+  photos:
+    - src: images/rooftop-repeater.webp
+      alt: A small solar panel and repeater antenna mounted next to a rooftop chimney
+      width: 973
+      height: 1235
+      caption: Rooftop repeater installation
+      icon: tower
+    - src: images/compact-solar-repeater.webp
+      alt: A compact tan repeater with two small solar panels, a mounting bracket and a black antenna
+      width: 1170
+      height: 900
+      caption: Compact solar repeater
+      icon: sun
   features:
     - Elevation and a clear view in one or more directions
     - Reliable sunlight and a secure mounting point
@@ -169,7 +201,7 @@ network:
     "c5b10bbb7d0f07e921eda906fb87580662ef24e4e9200daba539dee9bc723bbf": "Weidner’s Corner"
 explainer:
   heading: How does MeshCore work?
-  description: MeshCore is the software our radios use to send short texts. A pocket radio paired with your phone is enough to get started.
+  description: MeshCore is the software our radios use to send short texts. A pocket radio paired with your phone is enough to get started, and the radio is the only thing you need to buy.
   image:
     src: images/mesh-node-enclosure.webp
     alt: A radio circuit board and its cables inside an open weatherproof enclosure with an antenna
@@ -186,7 +218,7 @@ contact:
   properties: [Home or residential building, Farm or barn, Business or commercial site, Community building, Elevated land, Other]
 regional:
   heading: Connect with OKI Mesh.
-  description: Lancaster Mesh is a local volunteer initiative that builds on the tools and knowledge shared by OKI Mesh across Ohio, Kentucky, and Indiana. Use these resources for setup help, regional coverage, and conversation.
+  description: Lancaster Mesh is a local volunteer initiative that builds on the tools and knowledge shared by OKI Mesh across Ohio, Kentucky, and Indiana. Use these resources for setup help and regional coverage, or join the OKI Mesh Discord and look for the Fairfield County channel to talk with volunteers close to home.
   resources:
     - { link: oki, label: OKI Mesh website }
     - { link: docs, label: OKI Mesh documentation }
